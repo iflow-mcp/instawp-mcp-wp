@@ -209,6 +209,13 @@ export class SiteManager {
       }
     });
 
+    // Skip connection test in test mode
+    const isTestMode = process.env.MCP_TEST_MODE === '1';
+    if (isTestMode) {
+      logToFile(`Test mode: Skipping connection test for site '${site.id}'`);
+      return client;
+    }
+
     // Test the connection
     try {
       await client.get('');
